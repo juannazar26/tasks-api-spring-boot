@@ -8,7 +8,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import com.juan.tasksapi.dto.TaskRequest;
 @RestController
 public class TaskController {
 
@@ -33,8 +33,8 @@ public class TaskController {
     }
 
     @PostMapping("/tasks")
-public ResponseEntity<Task> crearTask(@Valid @RequestBody Task task) {
-    task.setId(0); // para que un POST no pise una tarea existente
+public ResponseEntity<Task> crearTask(@Valid @RequestBody TaskRequest request) {
+    Task task = new Task(0, request.titulo(), request.completada());
     Task creada = taskService.crearTask(task);
     return ResponseEntity.status(HttpStatus.CREATED).body(creada);
 }
@@ -42,8 +42,9 @@ public ResponseEntity<Task> crearTask(@Valid @RequestBody Task task) {
 @PutMapping("/tasks/{id}")
 public ResponseEntity<Task> actualizarTask(
         @PathVariable int id,
-        @Valid @RequestBody Task task) {
+        @Valid @RequestBody TaskRequest request) {
 
+    Task task = new Task(id, request.titulo(), request.completada());
     Optional<Task> actualizada = taskService.actualizarTask(id, task);
 
     if (actualizada.isPresent()) {
@@ -52,7 +53,6 @@ public ResponseEntity<Task> actualizarTask(
 
     return ResponseEntity.notFound().build();
 }
-
     @DeleteMapping("/tasks/{id}")
     public ResponseEntity<String> eliminarTask(@PathVariable int id) {
 
