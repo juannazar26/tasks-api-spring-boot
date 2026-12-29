@@ -1,4 +1,4 @@
-package com.juan.tasksapi;
+package com.juan.tasksapi.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

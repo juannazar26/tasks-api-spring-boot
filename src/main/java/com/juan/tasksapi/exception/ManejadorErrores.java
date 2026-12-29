@@ -1,4 +1,4 @@
-package com.juan.tasksapi;
+package com.juan.tasksapi.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
